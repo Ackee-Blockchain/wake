@@ -87,6 +87,7 @@ nav:
                       - Struct mapping deletion: "static-analysis/detectors/struct-mapping-deletion.md"
                       - tx.origin: "static-analysis/detectors/tx-origin.md"
                       - Unchecked return value: "static-analysis/detectors/unchecked-return-value.md"
+                      - Unprotected initialize: "static-analysis/detectors/unprotected-initialize.md"
                       - Unprotected selfdestruct: "static-analysis/detectors/unprotected-selfdestruct.md"
                       - Unsafe ERC-20 call: "static-analysis/detectors/unsafe-erc20-call.md"
                       - Unsafe delegatecall: "static-analysis/detectors/unsafe-delegatecall.md"
