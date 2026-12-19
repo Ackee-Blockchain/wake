@@ -1,10 +1,10 @@
 site_name: Wake
-site_url: https://ackee.xyz/wake/docs
-repo_url: https://github.com/Ackee-Blockchain/wake
-repo_name: Ackee-Blockchain/wake
+site_url: https://ack3.ai/wake/docs
+repo_url: https://github.com/ack3-ai/wake
+repo_name: ack3-ai/wake
 edit_uri: edit/main/docs
 site_description: Wake is a Python-based Solidity development and testing framework with built-in vulnerability detectors.
-site_author: Ackee Blockchain
+site_author: ack3
 
 theme:
     name: "material"
@@ -55,6 +55,7 @@ nav:
                 - Transaction objects: "testing-framework/transaction-objects.md"
                 - Events and errors: "testing-framework/events-and-errors.md"
                 - Helper functions: "testing-framework/helper-functions.md"
+                - Anvil and Hardhat: "testing-framework/anvil-and-hardhat.md"
           - Fuzzing: "testing-framework/fuzzing.md"
           - Cross-chain testing: "testing-framework/cross-chain-testing.md"
           - Deployment: "testing-framework/deployment.md"
@@ -64,6 +65,7 @@ nav:
           - Migrating from Ape & Brownie: "testing-framework/migrating-from-ape-and-brownie.md"
           - Migrating from Woke 2.x: "testing-framework/migrating-from-woke-2.md"
           - Migrating from Woke 3.x: "testing-framework/migrating-from-woke-3.md"
+          - Migrating from Wake 4.x: "testing-framework/migrating-from-wake-4.md"
           - Troubleshooting: "testing-framework/troubleshooting.md"
     - Static analysis (detectors & printers):
           - Using detectors: "static-analysis/using-detectors.md"
@@ -87,6 +89,7 @@ nav:
                       - Struct mapping deletion: "static-analysis/detectors/struct-mapping-deletion.md"
                       - tx.origin: "static-analysis/detectors/tx-origin.md"
                       - Unchecked return value: "static-analysis/detectors/unchecked-return-value.md"
+                      - Unprotected initialize: "static-analysis/detectors/unprotected-initialize.md"
                       - Unprotected selfdestruct: "static-analysis/detectors/unprotected-selfdestruct.md"
                       - Unsafe ERC-20 call: "static-analysis/detectors/unsafe-erc20-call.md"
                       - Unsafe delegatecall: "static-analysis/detectors/unsafe-delegatecall.md"
@@ -120,6 +123,10 @@ nav:
                 - Working with IR: "static-analysis/working-with-ir.md"
                 - Command-line interface: "static-analysis/command-line-interface.md"
 
+    - MCP server:
+          - Using the MCP server: "mcp/using-mcp.md"
+          - Built-in tools: "mcp/tools.md"
+          - Writing custom tools: "mcp/writing-tools.md"
     - LSP server: "language-server.md"
     - Solc Version Manager: "solc-version-manager.md"
     - API reference:
@@ -267,19 +274,23 @@ extra:
     generator: false
     social:
         - icon: fontawesome/brands/github
-          link: https://github.com/Ackee-Blockchain/wake
+          link: https://github.com/ack3-ai/wake
         - icon: fontawesome/brands/twitter
           link: https://twitter.com/WakeFramework
-        - icon: fontawesome/brands/discord
-          link: https://discord.gg/YE9hntHvAe
+        - icon: fontawesome/brands/x-twitter
+          link: https://x.com/ack3ai
     version:
         provider: mike
-    analytics:
-        provider: google
-        property: G-73VRX8Q3DK
 
 watch:
     - wake
+
+exclude_docs: |
+    /hooks/
+
+hooks:
+    - docs/hooks/meta_descriptions.py
+    - docs/hooks/redirects.py
 
 plugins:
     - search
@@ -322,7 +333,6 @@ markdown_extensions:
 extra_javascript:
     - js/mathjax.js
     - js/asciinema-player.min.js
-    - https://polyfill.io/v3/polyfill.min.js?features=es6
     - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 extra_css:
